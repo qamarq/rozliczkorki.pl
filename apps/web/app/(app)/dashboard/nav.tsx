@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   CalendarDays,
   ChevronsUpDown,
+  ClipboardList,
   LineChart,
   LogOut,
   School,
@@ -58,6 +59,14 @@ const NAV_MAIN = [
   { title: "Finanse i statystyki", url: "/dashboard/stats", icon: LineChart },
   { title: "Urlopy", url: "/dashboard/vacations", icon: TreePalm },
 ];
+
+const NAV_HOURS_LOG = {
+  title: "Ewidencja godzin",
+  url: "/dashboard/hours-log",
+  icon: ClipboardList,
+};
+
+const NAV_ALL = [...NAV_MAIN, NAV_HOURS_LOG];
 
 const NAV_SECONDARY = [
   { title: "Zgłoś uwagę", url: "mailto:kontakt@rozliczkorki.pl", icon: Send },
@@ -156,12 +165,15 @@ export function AppSidebar({
   userName,
   userEmail,
   userImage,
+  showHoursLog,
 }: {
   userName: string;
   userEmail: string;
   userImage?: string | null;
+  showHoursLog: boolean;
 }) {
   const pathname = usePathname();
+  const items = showHoursLog ? NAV_ALL : NAV_MAIN;
 
   return (
     <>
@@ -186,7 +198,7 @@ export function AppSidebar({
           <SidebarGroup>
             <SidebarGroupLabel>Panel</SidebarGroupLabel>
             <SidebarMenu className="gap-1.5">
-              {NAV_MAIN.map((item) => {
+              {items.map((item) => {
                 const Icon = item.icon;
                 return (
                   <SidebarMenuItem key={item.url}>
@@ -247,8 +259,8 @@ export function AppSidebar({
 export function DashboardHeader() {
   const pathname = usePathname();
   const current =
-    NAV_MAIN.find((item) => item.url === pathname) ??
-    NAV_MAIN.filter((item) => item.url !== "/dashboard").find((item) =>
+    NAV_ALL.find((item) => item.url === pathname) ??
+    NAV_ALL.filter((item) => item.url !== "/dashboard").find((item) =>
       pathname.startsWith(`${item.url}/`),
     );
 

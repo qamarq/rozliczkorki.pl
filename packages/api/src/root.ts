@@ -1,5 +1,6 @@
 import { authRouter } from "./routers/auth";
 import { calendarFeedRouter } from "./routers/calendarFeed";
+import { hoursLogRouter } from "./routers/hoursLog";
 import { lessonsRouter } from "./routers/lessons";
 import { pushTokensRouter } from "./routers/pushTokens";
 import { recurringRouter } from "./routers/recurring";
@@ -19,6 +20,7 @@ export const appRouter = router({
   stats: statsRouter,
   pushTokens: pushTokensRouter,
   calendarFeed: calendarFeedRouter,
+  hoursLog: hoursLogRouter,
 });
 
 export type AppRouter = typeof appRouter;

@@ -1,3 +1,4 @@
+import { hasHoursLog } from "@repo/api";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getServerSession } from "@/lib/auth-server";
@@ -24,6 +25,7 @@ export default async function DashboardLayout({
         userName={session.user.name}
         userEmail={session.user.email}
         userImage={session.user.image}
+        showHoursLog={hasHoursLog(session.user)}
       />
       <SidebarInset>
         <DashboardHeader />
