@@ -10,7 +10,8 @@ import { TRPCError } from "@trpc/server";
 import { and, eq, gte, lt, lte, ne } from "drizzle-orm";
 import { z } from "zod";
 import { hoursLogProcedure } from "../features";
-import { buildHoursLogDays, hoursLogFileName, renderHoursLogBase64 } from "../hours-log";
+import { buildHoursLogDays, hoursLogFileName } from "../hours-log";
+import { renderHoursLogBase64 } from "../hours-log-file";
 import { DEFAULT_TIME_ZONE, timeZoneSchema, zonedDateTime } from "../time-zone";
 import { router } from "../trpc";
 
@@ -138,7 +139,7 @@ export const hoursLogRouter = router({
       }
       return {
         fileName: hoursLogFileName(settings.contractorName, input.month),
-        base64: await renderHoursLogBase64({ ...settings, ...input }),
+        base64: renderHoursLogBase64({ ...settings, ...input }),
       };
     }),
 });

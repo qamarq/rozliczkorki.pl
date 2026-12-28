@@ -30,7 +30,7 @@ import { SELECT } from "../form-ui";
 import { PageHeader } from "../page-header";
 import { HoursLogSettingsDialog } from "./settings-dialog";
 
-const XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+const XLS_TYPE = "application/vnd.ms-excel";
 
 const hoursFormatter = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 2 });
 
@@ -45,7 +45,7 @@ function parseHours(value: string) {
 
 function downloadBase64(fileName: string, base64: string) {
   const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
-  const url = URL.createObjectURL(new Blob([bytes], { type: XLSX_TYPE }));
+  const url = URL.createObjectURL(new Blob([bytes], { type: XLS_TYPE }));
   const link = document.createElement("a");
   link.href = url;
   link.download = fileName;
