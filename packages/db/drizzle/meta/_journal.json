@@ -71,6 +71,13 @@
       "when": 1790500934685,
       "tag": "0009_calendar_feeds",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798485519009,
+      "tag": "0010_hours_log",
+      "breakpoints": true
     }
   ]
 }

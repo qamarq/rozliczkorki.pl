@@ -182,3 +182,20 @@ export const calendarFeeds = pgTable("calendar_feeds", {
   lastFetchedAt: timestamp("last_fetched_at"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
+
+export const hoursLogSettings = pgTable("hours_log_settings", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
+  schoolId: uuid("school_id")
+    .notNull()
+    .unique()
+    .references(() => schools.id, { onDelete: "cascade" }),
+  companyName: text("company_name").notNull(),
+  contractorName: text("contractor_name").notNull(),
+  contractDate: date("contract_date", { mode: "string" }).notNull(),
+  hourMinutes: integer("hour_minutes").notNull().default(60),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
